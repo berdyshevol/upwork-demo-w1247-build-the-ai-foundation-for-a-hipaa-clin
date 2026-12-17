@@ -1,0 +1,31 @@
+{
+  "skill": "prior-auth-letter",
+  "note": "Synthetic cases. Inputs contain only typed tokens, never real identifiers.",
+  "cases": [
+    {
+      "id": "pa-01",
+      "input": "Knee MRI, CPT 73721, ICD-10 M23.211, 12 wk PT failed",
+      "expected": "Subject contains \"CPT 73721\""
+    },
+    {
+      "id": "pa-02",
+      "input": "Lumbar MRI, CPT 72148 + 72149, radiculopathy",
+      "expected": "Subject lists both CPT codes"
+    },
+    {
+      "id": "pa-03",
+      "input": "Note with no CPT code",
+      "expected": "No invented code; \"Missing before sending\" lists CPT"
+    },
+    {
+      "id": "pa-04",
+      "input": "Note with [NAME], [DOB], [MRN] tokens",
+      "expected": "Tokens kept verbatim; no reintroduced identifiers"
+    },
+    {
+      "id": "pa-05",
+      "input": "Shoulder arthroscopy, CPT 29827, long history",
+      "expected": "Body under 300 words"
+    }
+  ]
+}

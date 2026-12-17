@@ -1,0 +1,45 @@
+# Morning appointments summary: runs the Agent SDK script on a schedule.
+#
+# DISABLED BY DEFAULT. The cron trigger is commented out so a fork of this
+# public repo never spends anything. To enable it:
+#   1. Add the repository secret CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`).
+#   2. Uncomment the `schedule:` block below.
+# Real deployments must point the fixtures step at a BAA-covered data source;
+# this repo only ships synthetic appointments.
+name: Morning appointments summary
+
+on:
+  workflow_dispatch: {}
+  # schedule:
+  #   - cron: '45 11 * * 1-5'   # 06:45 America/New_York (EST), weekdays
+
+permissions:
+  contents: read
+
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Agent SDK
+        working-directory: agents
+        run: npm install --no-audit --no-fund
+      - name: Run agent
+        working-directory: agents
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CLINIC_AUDIT_LOG: ${{ runner.temp }}/audit.jsonl
+        run: npm start | tee "$RUNNER_TEMP/run.json"
+      - name: Keep run log (counts and masked output only)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: morning-summary-run
+          path: |
+            ${{ runner.temp }}/run.json
+            ${{ runner.temp }}/audit.jsonl
+          retention-days: 14

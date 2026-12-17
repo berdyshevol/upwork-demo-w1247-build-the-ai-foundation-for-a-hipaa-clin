@@ -1,0 +1,8 @@
+{
+  "name": "clinic-foundation",
+  "version": "1.0.0",
+  "description": "Base layer for a specialty clinic's internal AI tools: shared versioned skills (Front Desk, Billing, Clinical), a PHI guard hook that masks or blocks identifiers before they reach a model, and eval fixtures per skill.",
+  "author": { "name": "Clinic Agent Platform demo" },
+  "keywords": ["hipaa", "phi", "clinic", "skills", "evals"],
+  "hooks": "./hooks/hooks.json"
+}

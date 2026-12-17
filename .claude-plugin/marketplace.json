@@ -1,0 +1,11 @@
+{
+  "name": "clinic-agent-platform",
+  "owner": { "name": "Clinic Agent Platform demo" },
+  "plugins": [
+    {
+      "name": "clinic-foundation",
+      "source": "./plugin",
+      "description": "Shared clinic skills, a PHI guard hook and skill evals."
+    }
+  ]
+}

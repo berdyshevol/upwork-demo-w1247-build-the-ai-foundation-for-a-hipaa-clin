@@ -1,0 +1,12 @@
+{
+  "name": "clinic-morning-summary-agent",
+  "private": true,
+  "type": "module",
+  "description": "Claude Agent SDK script: masks the day's appointments with the PHI guard, then summarizes them for the morning huddle.",
+  "scripts": {
+    "start": "node --experimental-strip-types morning-summary.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "latest"
+  }
+}

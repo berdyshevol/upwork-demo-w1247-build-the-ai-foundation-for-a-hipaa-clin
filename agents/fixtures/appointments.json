@@ -1,0 +1,49 @@
+{
+  "note": "SYNTHETIC DATA. Every name, DOB, MRN and phone number below is invented for the demo.",
+  "clinic": "Blue Ridge Orthopedics & Spine (synthetic)",
+  "date": "2026-12-16",
+  "appointments": [
+    {
+      "time": "07:40",
+      "provider": "Dr. Okafor",
+      "type": "New patient - knee",
+      "note": "John Smith, DOB 04/12/1968, MRN 00483921, (434) 555-0192. Prior auth for MRI pending since 12/09."
+    },
+    {
+      "time": "08:00",
+      "provider": "Dr. Okafor",
+      "type": "Post-op 2 wk",
+      "note": "Maria Lopez, MRN 00511870. Staples out today. Ride arranged."
+    },
+    {
+      "time": "08:20",
+      "provider": "Dr. Chen",
+      "type": "Steroid injection",
+      "note": "Pt: Rosa Delgado, DOB 06/02/1971. On apixaban - confirm hold x3 days or reschedule."
+    },
+    {
+      "time": "08:40",
+      "provider": "Dr. Chen",
+      "type": "Follow-up - lumbar",
+      "note": "David Kim, MRN 00499012, call (434) 555-0144. Bring outside MRI disc."
+    },
+    {
+      "time": "09:00",
+      "provider": "PA Rivera",
+      "type": "Workers comp eval",
+      "note": "Mr. Thomas Hale, employer form missing. Email t.hale@example.com, 18 Rugby Rd, Charlottesville, VA 22903."
+    },
+    {
+      "time": "09:20",
+      "provider": "PA Rivera",
+      "type": "Sports physical",
+      "note": "Emily Grant, DOB 09/30/2010. Guardian must sign consent."
+    },
+    {
+      "time": "09:40",
+      "provider": "Dr. Chen",
+      "type": "Billing hold",
+      "note": "Self-pay estimate requested. Front desk pasted SSN 123-45-6789 from intake form - do not forward."
+    }
+  ]
+}
