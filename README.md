@@ -1,5 +1,10 @@
 # Clinic Agent Platform: HIPAA-safe AI foundation (demo)
 
+## Live demo
+
+https://upwork-demo-w1247-build-the-ai-foun.vercel.app
+
+
 A working demo of the base layer for a specialty clinic's internal AI tools. All patient data is synthetic.
 
 It has two halves that share code:
